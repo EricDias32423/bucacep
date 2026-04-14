@@ -1,17 +1,38 @@
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function SplashScreen({ navigation }) {
   useEffect(() => {
-    setTimeout(() => {
-      navigation.replace('Login');
-    }, 2000);
+    const checkTokenAndNavigate = async () => {
+      try {
+        // Verificar se existe token salvo
+        const token = await AsyncStorage.getItem('@auth_token');
+        const userData = await AsyncStorage.getItem('@user');
+        
+        // Aguardar 2 segundos para mostrar a splash
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        // Redirecionar com base no token
+        if (token && userData) {
+          navigation.replace('Home');
+        } else {
+          navigation.replace('Login');
+        }
+      } catch (error) {
+        console.log("Erro ao verificar token:", error);
+        navigation.replace('Login');
+      }
+    };
+
+    checkTokenAndNavigate();
   }, []);
 
   return (
     <View style={styles.container}>
+      <ActivityIndicator size="large" color="#667eea" />
       <Text style={styles.title}>Busca Ceep</Text>
-      <Text style={styles.subtitle}>Bem-vindo!</Text>
+      <Text style={styles.subtitle}>Carregando...</Text>
     </View>
   );
 }

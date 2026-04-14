@@ -36,16 +36,14 @@ export default function CadastroScreen({ navigation }) {
       birth_date: formatoApi(birth_date),
       phone: phone,
       password: password,
-      password_confirmation: password, // ✅ ADICIONE ESTA LINHA
+      password_confirmation: password,
     };
 
-    // Se tiver avatar, adiciona (opcional)
     if (avatar) {
       values.avatar = avatar;
     }
 
     try {
-      // ✅ ALTERE APENAS A URL: remova "/regular"
       const response = await axios.post("http://10.0.2.2:8000/api/register", values);
       console.log(response.data);
 
@@ -83,24 +81,28 @@ export default function CadastroScreen({ navigation }) {
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
+        autoCapitalize="none"
       />
 
       <Input
-        placeholder="Cpf"
+        placeholder="CPF"
         value={cpf}
         onChangeText={setCpf}
+        keyboardType="numeric"
       />
 
       <Input
-        placeholder="Aniversario"
+        placeholder="Data de Nascimento (DD/MM/AAAA)"
         value={birth_date}
         onChangeText={setBirthDate}
+        keyboardType="numeric"
       />
 
       <Input
         placeholder="Telefone"
         value={phone}
         onChangeText={setPhone}
+        keyboardType="phone-pad"
       />
 
       <Input
